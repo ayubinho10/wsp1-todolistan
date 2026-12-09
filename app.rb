@@ -10,8 +10,16 @@ class App < Sinatra::Base
       @db = SQLite3::Database.new(DB_PATH)
       @db.results_as_hash = true
 
-      return @db
+       @db
     end
+
+    helpers do 
+
+        def get_catgeories
+            db.execute('SELECT * FROM categories ORDER BY name')
+        end
+        
+
 
     get '/' do        
         erb(:'todos/index')
