@@ -1,3 +1,4 @@
+
 require 'debug'
 require "awesome_print"
 
@@ -5,24 +6,23 @@ class App < Sinatra::Base
     register Sinatra::Reloader
 
     def db
-      return @db if @db
+        return @db if @db
 
-      @db = SQLite3::Database.new(DB_PATH)
-      @db.results_as_hash = true
+        @db = SQLite3::Database.new(DB_PATH)
+        @db.results_as_hash = true
 
-       @db
+        @db
     end
+    get '/todos' do
+    end  
+    @todos = db.execute ('SELECT * FROM products')
+    ap @todos
+    erb(:"todos/index")
+end
+get '/todos/:id' do | id |
+    @todos = db.execute
 
-    helpers do 
 
-        def get_catgeories
-            db.execute('SELECT * FROM categories ORDER BY name')
-        end
-        
-
-
-    get '/' do        
-        erb(:'todos/index')
-    end
 
 end
+
